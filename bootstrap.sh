@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# After `terraform apply` in deploy/terraform/<cloud>: what a cloud install needs in the
+# After `terraform apply` in <cloud>/: what a cloud install needs in the
 # cluster before `helm install` (docs/kubernetes.md §28). Idempotent: run it again to finish
 # a setup that stopped half-way; Secrets that exist are kept.
 #
-#   deploy/terraform/bootstrap.sh aws|gcp|azure
+#   ./bootstrap.sh aws|gcp|azure
 #
 #   1. the kubeconfig context, with the cloud's CLI (signed in by you: aws sso login,
 #      gcloud auth login, az login);
@@ -25,12 +25,11 @@ cloud=${1:-}
 case "$cloud" in aws | gcp | azure) ;; *) echo "usage: $0 aws|gcp|azure" >&2; exit 2 ;; esac
 here=$(cd "$(dirname "$0")" && pwd)
 dir="$here/$cloud"
-root=$(cd "$here/../.." && pwd)
 
 traefik_chart_version=42.3.1        # Traefik v3.7.17
 lb_controller_chart_version=3.6.2   # AWS Load Balancer Controller
-cert_manager_version=v1.21.3        # as deploy/kind/dev-up.sh
-rabbitmq_operator_version=v2.23.2   # RabbitMQ Cluster Operator, as deploy/kind/dev-up.sh
+cert_manager_version=v1.21.3        # as deploy/kind/dev-up.sh in exradius/exradius
+rabbitmq_operator_version=v2.23.2   # RabbitMQ Cluster Operator, as deploy/kind/dev-up.sh in exradius/exradius
 
 say() { printf '==> %s\n' "$*"; }
 tf() { terraform -chdir="$dir" "$@"; }
@@ -143,7 +142,7 @@ done
 echo "    the load balancer: ${address:-not ready yet} (publicApiUrl $(tf output -raw public_api_url))"
 
 say "namespace exradius and its Secrets"
-"${kubectl[@]}" apply -f "$root/deploy/kind/namespace.yaml" >/dev/null
+"${kubectl[@]}" apply -f "$here/namespace.yaml" >/dev/null
 secret_exists() { "${kubectl[@]}" -n exradius get secret "$1" >/dev/null 2>&1; }
 if ! secret_exists exradius-secret-key; then
   "${kubectl[@]}" -n exradius create secret generic exradius-secret-key \

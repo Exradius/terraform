@@ -27,7 +27,7 @@ locals {
 resource "local_file" "values" {
   filename        = "${path.module}/values-generated.yaml"
   file_permission = "0644"
-  content         = "# Written by deploy/terraform/aws (terraform apply). Give it after charts/exradius/values-eks.yaml.\n${yamlencode(local.values)}"
+  content         = "# Written by exradius/terraform, aws (terraform apply). Give it after charts/exradius/values-eks.yaml.\n${yamlencode(local.values)}"
 }
 
 output "public_api_url" {
@@ -53,7 +53,7 @@ output "push_command" {
 }
 
 output "bootstrap" {
-  description = "What deploy/terraform/bootstrap.sh needs."
+  description = "What bootstrap.sh needs."
   value = merge({
     cloud            = "aws"
     kubeconfig       = "aws eks update-kubeconfig --region ${var.region} --name ${module.eks.cluster_name} --alias ${var.name}"

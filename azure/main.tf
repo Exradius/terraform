@@ -9,9 +9,10 @@
 #   terraform init && terraform apply -var subscription_id=<id> -var 'allowed_cidrs=["<your address>/32"]'
 #     an existing Vault (vault.tf): add -var 'vault={address="https://vault.example.com:8200", audience="vault"}'
 #   ../bootstrap.sh azure     # kubeconfig, Traefik, cert-manager, the RabbitMQ operator, Secrets
-#   make -C ../.. push ...    # the images (terraform output push_command)
-#   helm upgrade --install exradius ../../../charts/exradius -n exradius \
-#     -f ../../../charts/exradius/values-aks.yaml -f values-generated.yaml
+#   make -C <exradius>/deploy push ...   # the images (terraform output push_command)
+#   helm upgrade --install exradius <exradius>/charts/exradius -n exradius \
+#     -f <exradius>/charts/exradius/values-aks.yaml -f values-generated.yaml
+#   (<exradius> is a checkout of github.com/exradius/exradius, which holds the images and the chart)
 
 locals {
   system_size = var.system_vm_size != "" ? var.system_vm_size : (var.arm64 ? "Standard_D2ps_v5" : "Standard_D2s_v5")

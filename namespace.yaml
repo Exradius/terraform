@@ -1,0 +1,16 @@
+# The release namespace, created before the chart is installed (the chart creates only the
+# runs and builds namespaces). bootstrap.sh applies it and puts the install's Secrets in it.
+# The same object as deploy/kind/namespace.yaml in exradius/exradius.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: exradius
+  annotations:
+    tilt.dev/down-policy: keep
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/audit-version: latest

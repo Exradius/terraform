@@ -6,9 +6,10 @@
 #   terraform init && terraform apply -var 'allowed_cidrs=["<your address>/32"]'
 #     an existing Vault (vault.tf): add -var 'vault={address="https://vault.example.com:8200", audience="vault"}'
 #   ../bootstrap.sh aws       # kubeconfig, the load balancer controller, Traefik, Secrets
-#   make -C ../.. push ...    # the images (terraform output push_command)
-#   helm upgrade --install exradius ../../../charts/exradius -n exradius \
-#     -f ../../../charts/exradius/values-eks.yaml -f values-generated.yaml
+#   make -C <exradius>/deploy push ...   # the images (terraform output push_command)
+#   helm upgrade --install exradius <exradius>/charts/exradius -n exradius \
+#     -f <exradius>/charts/exradius/values-eks.yaml -f values-generated.yaml
+#   (<exradius> is a checkout of github.com/exradius/exradius, which holds the images and the chart)
 #
 # Nodes sit in public subnets with public addresses and no inbound rule from outside, so no
 # NAT gateway is paid for; RDS and the broker sit in private subnets.
