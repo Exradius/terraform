@@ -1,0 +1,23 @@
+# Weekly update pull requests, minor and patch updates grouped; a release must be a week old
+# before it is proposed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: terraform
+    directories: [/aws, /gcp, /azure]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      providers:
+        update-types: [minor, patch]
